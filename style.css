@@ -238,6 +238,9 @@ a { color: inherit; }
   opacity: 0;
   transition: opacity .9s ease;   /* main.js の NEAR と同じ長さ */
 }
+/* MV 左上のロゴが切れたり、日付と重なったりしないようにする */
+.frame.logo-left .thumb { background-position: left center; }
+.frame.logo-left .tc { left: auto; right: 12px; }
 .frame .thumb::after {
   content: "";
   position: absolute;
@@ -310,8 +313,8 @@ a { color: inherit; }
 
 /* 歌詞：各曲の下で開く（4章：15px／行間 2.15） */
 /* 開くところは、枠で囲んだ幅いっぱいのボタン（決定十七）。開くと矢印が上を向く */
-details.lyr { margin: 18px 4px 0; }
-details.lyr summary {
+.lyr { margin: 18px 4px 0; }
+details.lyr summary, a.lyr {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -325,6 +328,17 @@ details.lyr summary {
   letter-spacing: .32em;
   list-style: none;
   cursor: pointer;
+}
+/* 歌詞を公式 MV の概要欄で読む曲は、同じ場所から直接 YouTube へ。 */
+a.lyr { text-decoration: none; letter-spacing: .12em; }
+a.lyr span { color: var(--soft); font-size: 12px; }
+a.lyr::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  background: linear-gradient(135deg, transparent 45%, currentColor 46% 54%, transparent 55%);
 }
 details.lyr summary::-webkit-details-marker { display: none; }
 details.lyr summary::after {

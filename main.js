@@ -316,7 +316,7 @@ const FLY = 2100, GAP = 55;   // 吸い込まれる一字の長さ・字ごと�
 function absorb(frame) {
   const scene = frame.closest('.scene');
   const vis = frame.querySelector('.yoin-chars');
-  const target = scene && scene.querySelector('details.lyr summary');
+  const target = scene && scene.querySelector('details.lyr summary, a.lyr');
   if (!vis || !target || reduceMotion() || !document.body.animate) return;
   // 今まさに見えている字だけを写す（余韻が動いている途中なら、まだ現れていない字・もう消えた字は外す）
   const seen = [...vis.querySelectorAll('.ch')].filter((s) => s.textContent).map((s) => {
