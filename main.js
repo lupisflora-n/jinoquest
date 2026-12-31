@@ -290,6 +290,23 @@ async function runYoin(el, onNear) {
 // 開いた時に、表の一行を一字ずつの箱に並べておく（JS が無い時は、index.html のままの文が見える）
 document.querySelectorAll('.yoin-chars').forEach((vis) => renderRest(vis, vis.closest('.yoin').dataset.state));
 
+// PC の曲目は作品と同じ順に並べる。曲名や公開日は各場面だけで管理する。
+document.querySelectorAll('.tracklist .chapter').forEach((chapter) => {
+  const section = document.querySelector(chapter.hash).closest('.works');
+  if (!section) return;
+  const tracks = document.createDocumentFragment();
+  for (const scene of section.querySelectorAll('.scene')) {
+    const link = document.createElement('a');
+    link.href = '#' + scene.id;
+    const date = document.createElement('span');
+    date.className = 'track-date';
+    date.textContent = scene.querySelector('.tc').textContent;
+    link.append(scene.querySelector('.title').textContent, date);
+    tracks.append(link);
+  }
+  chapter.after(tracks);
+});
+
 // 最後の操作がキーボードか、指・マウスか（動画へ移った時の印は、キーボードの時だけ出す。style.css）
 addEventListener('keydown', () => { document.documentElement.dataset.input = 'key'; }, true);
 addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
